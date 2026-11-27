@@ -1,0 +1,21 @@
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code local settings
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+
+# Archives
+*.zip
+
+# Temporary files
+*.log
