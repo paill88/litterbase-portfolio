@@ -148,8 +148,8 @@ const robotSVG=`<svg class="robot-svg" viewBox="0 0 560 420" fill="none" xmlns="
   </g>
 </svg>`;
 
-function hero(title,subtitle,copy){
-  return `<section class="hero"><div class="container hero-inner"><div class="hero-copy reveal"><p class="eyebrow">LITTERBASE / HACKATHON PORTFOLIO</p><h1>${title}</h1><p class="hero-sub">${copy}</p><div class="hero-actions"><a href="#journal" class="btn-primary">See the journey ↗</a><a href="#product" class="btn-ghost">Explore the build</a></div><div class="hero-stat-row"><div class="hero-stat"><strong>01</strong><span>Integrated prototype demonstrated</span></div><div class="hero-stat"><strong>03</strong><span>Main contributions: SO-101, ML, pitch</span></div><div class="hero-stat"><strong>04</strong><span>Core phases: research → setup → train → pitch</span></div></div></div><div class="hero-visual reveal"><article class="glass-card tall-card tilt"><div class="mountain-photo"><div class="floating-pill pill-cyan" style="top:18px;left:18px">⛰ Problem in the field</div><div class="floating-pill pill-violet" style="top:94px;right:18px">🤖 Robotics direction</div><div class="photo-overlay"><span class="badge">Narrative anchor</span><h3>${subtitle}</h3><p>From mountain-waste urgency to a robotic cleanup concept: this portfolio explains what you researched, built, and learned.</p></div></div></article><article class="glass-card mini-card tilt"><div class="robot-photo"><div class="photo-overlay"><span class="badge">Robot identity</span><h4>Hannibal</h4><p>The robot identity makes the concept memorable while the site documents the real technical process behind it.</p></div></div></article><article class="glass-card mini-card tilt"><div class="lab-photo"><div class="photo-overlay"><span class="badge">Workbench story</span><h4>Calibration + training</h4><p>A visual record of getting the arm setup, training logic and demo story to line up.</p></div></div></article></div></div></section>`;
+function hero(title,subtitle,copy,demoLink){
+  return `<section class="hero"><div class="container hero-inner"><div class="hero-copy reveal"><p class="eyebrow">LITTERBASE / HACKATHON PORTFOLIO</p><h1>${title}</h1><p class="hero-sub">${copy}</p><div class="hero-actions"><a href="#journal" class="btn-primary">See the journey ↗</a>${demoLink ? `<a href="${demoLink}" class="btn-ghost">Explore in 3D</a>` : '<a href="#product" class="btn-ghost">Explore the build</a>'}</div><div class="hero-stat-row"><div class="hero-stat"><strong>01</strong><span>Integrated prototype demonstrated</span></div><div class="hero-stat"><strong>03</strong><span>Main contributions: SO-101, ML, pitch</span></div><div class="hero-stat"><strong>04</strong><span>Core phases: research → setup → train → pitch</span></div></div></div><div class="hero-visual reveal"><article class="glass-card tall-card tilt"><div class="mountain-photo"><div class="floating-pill pill-cyan" style="top:18px;left:18px">⛰ Problem in the field</div><div class="floating-pill pill-violet" style="top:94px;right:18px">🤖 Robotics direction</div><div class="photo-overlay"><span class="badge">Narrative anchor</span><h3>${subtitle}</h3><p>From mountain-waste urgency to a robotic cleanup concept: this portfolio explains what you researched, built, and learned.</p></div></div></article><article class="glass-card mini-card tilt"><div class="robot-photo"><div class="photo-overlay"><span class="badge">Robot identity</span><h4>Hannibal</h4><p>The robot identity makes the concept memorable while the site documents the real technical process behind it.</p></div></div></article><article class="glass-card mini-card tilt"><div class="lab-photo"><div class="photo-overlay"><span class="badge">Workbench story</span><h4>Calibration + training</h4><p>A visual record of getting the arm setup, training logic and demo story to line up.</p></div></div></article></div></div></section>`;
 }
 
 function overviewMetrics(){
@@ -175,24 +175,25 @@ function docWall(){
 }
 
 function home(){
-  return `${hero('HANNIBAL.<br><em>A visual story of the build.</em>','The mountain-cleanup robot concept, told as a design + engineering journey.','This portfolio is now built to feel like a living project archive: more color, more motion, more imagery, and a clearer view of the obstacles, experiments and decisions behind LitterBase.')}
+  return `${hero('HANNIBAL.<br><em>A visual story of the build.</em>','The mountain-cleanup robot concept, told as a design + engineering journey.','This portfolio is now built to feel like a living project archive: more color, more motion, more imagery, and a clearer view of the obstacles, experiments and decisions behind LitterBase.','#home/demo')}
+  ${studioSection()}
   <section class="section"><div class="container">${sectionTitle('PROJECT SNAPSHOT','A startup concept shaped by real hackathon work.','LitterBase is the startup concept. Hannibal is the robot identity. The work documented here centers your setup, training and storytelling contributions.')} ${overviewMetrics()}</div></section>
   ${storySection()}
   ${productFlowSection()}
   ${docWall()}
-  <section class="section"><div class="container">${sectionTitle('IMAGE LED OVERVIEW','The portfolio as a visual storyboard.','If someone scrolls fast, they should still understand the arc immediately: field problem, hardware work, training trouble, and final pitch.')}<div class="gallery-grid">${imageCard(IMAGES.trash,'Problem evidence','Research on mountain waste framed the urgency.')} ${imageCard(IMAGES.robot,'SO-101 setup','Your work started at the bench, with hardware setup and calibration.')} ${imageCard(IMAGES.lab,'Camera and data issues','Obstruction and not-enough-data became major learning constraints.')} ${imageCard(IMAGES.pitch,'Pitch building','The technical work had to be translated into a clear startup story.')} </div></div></section>`;
+  <section class="section"><div class="container">${sectionTitle('IMAGE LED OVERVIEW','The portfolio as a visual storyboard.','If someone scrolls fast, they should still understand the arc immediately: field problem, hardware work, training trouble, and final pitch.')}<div class="gallery-grid">${imageCard(IMAGES.trash,'Problem evidence','Research on mountain waste framed the urgency.')} ${imageCard('assets/grasp.jpg','SO-101 pickup','The gripper reaches down to collect a bottle.')} ${imageCard('assets/deposit.jpg','Collection tray','The arm swings the bottle over the tray.')} ${imageCard(IMAGES.pitch,'Pitch building','The technical work had to be translated into a clear startup story.')} </div></div></section>`;
 }
 
 function product(){
-  return `${hero('PRODUCT.<br><em>What the system is trying to do.</em>','A robotics concept translated into understandable blocks.','This section explains the system at a high level, while staying honest about what was concept, what was research, and what you personally worked on.')}
+  return `${hero('PRODUCT.<br><em>What the system is trying to do.</em>','A robotics concept translated into understandable blocks.','This section explains the system at a high level, while staying honest about what was concept, what was research, and what you personally worked on.','#product/demo')}
   ${productFlowSection()}
-  <section class="section"><div class="container">${sectionTitle('THE BUILD AS MODULES','Each part solved a different problem.','The website breaks the project into modules so viewers can understand your role, the dependencies between tasks, and the technical obstacles that mattered most.')}<div class="timeline-grid">${Object.entries(topics).map(([key,t],i)=>`<article class="timeline-card reveal tilt"><span class="phase">Module ${i+1}</span><h3>${t.label}</h3><p>${t.copy}</p><a class="inline-link" href="#${key}">Open section ↗</a></article>`).join('')}</div></div></section>
-  <section class="section section-alt"><div class="container">${sectionTitle('3D STYLE CONCEPT','A moving concept model for Hannibal.','This is an illustrative animated SVG, not CAD. It exists to make the idea of the robot easier to grasp visually while you continue gathering real media.')}<div class="diagram-wrap glass-card reveal">${robotSVG}</div></div></section>`;
+  ${studioSection()}
+  <section class="section"><div class="container">${sectionTitle('THE BUILD AS MODULES','Each part solved a different problem.','The website breaks the project into modules so viewers can understand your role, the dependencies between tasks, and the technical obstacles that mattered most.')}<div class="timeline-grid">${Object.entries(topics).map(([key,t],i)=>`<article class="timeline-card reveal tilt"><span class="phase">Module ${i+1}</span><h3>${t.label}</h3><p>${t.copy}</p><a class="inline-link" href="#${key}">Open section ↗</a></article>`).join('')}</div></div></section>`;
 }
 
 function topicPage(key){
   const t=topics[key];
-  return `${hero(`${t.label.toUpperCase()}.<br><em>${t.title}</em>`,'A focused technical chapter within the project archive.',t.copy)}
+  return `${hero(`${t.label.toUpperCase()}.<br><em>${t.title}</em>`,'A focused technical chapter within the project archive.',t.copy,`#product/demo/${key==='ml' ? 'vision' : key==='integration' ? 'rover' : 'gripper'}`)}
   <section class="section"><div class="container">${sectionTitle(t.eyebrow,t.title,'This page is designed as a self-contained visual explainer.')}<div class="sticky-two"><article class="sticky-panel glass-card reveal"><span class="badge">Why it mattered</span><h3>${t.label}</h3><p>${t.copy}</p><ul>${t.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="action-row">${t.docRef.map(r=>a(r.url,r.title,'btn-ghost')).join('')}</div></article><div class="visual-timeline">${imageCard(t.image,'Visual context',t.copy)}${allNotes().filter(n=>n.area.toLowerCase().includes(key==='arm'?'so-101':key==='ml'?'machine':key==='teleop'?'teleoperation':'integration')).slice(0,3).map(noteCard).join('')}</div></div></div></section>
   <section class="section section-alt"><div class="container">${sectionTitle('VISUAL TAKEAWAYS','What this stage teaches.','Even when exact logs or metrics are missing, the process still communicates technical maturity.')}<div class="feature-pair"><article class="feature-box reveal tilt"><span class="badge">Observed challenge</span><h3>${key==='ml'?'The model needed good examples':key==='arm'?'Calibration was a real bottleneck':key==='teleop'?'Control quality depends on setup':'Integration is a systems problem'}</h3><p>${key==='ml'?'The biggest issues recorded were camera obstruction and too little data. That tells a very believable story about why robotic manipulation training is difficult in practice.':key==='arm'?'The documented fix was repeated practice guided by Hugging Face docs. This is exactly the kind of practical engineering persistence worth showcasing.':key==='teleop'?'This stage explains why leader–follower control is not magical — it is downstream of calibration, consistent geometry and safe movement alignment.':'Putting modules together was already a meaningful result. The integrated prototype milestone gives the whole project structure.'}</p></article><article class="feature-box reveal tilt"><span class="badge">Portfolio value</span><h3>${key==='ml'?'It shows you understood the real task':key==='arm'?'It proves hands-on hardware involvement':key==='teleop'?'It shows systems thinking':'It turns a hackathon into a case study'}</h3><p>${key==='ml'?'Framing the task as “how to grasp correctly” is much more sophisticated than merely saying “I trained a model.”':key==='arm'?'Many portfolios skip the messy setup phase. Keeping it visible makes your work more credible.':key==='teleop'?'Explaining dependencies between calibration and behavior demonstrates stronger engineering understanding.':'A portfolio that explains integration decisions is often more useful than a polished but shallow final demo page.'}</p></article></div></div></section>`;
 }
@@ -205,7 +206,7 @@ function research(){
 
 function pitch(){
   return `${hero('PRESENTATION.<br><em>How the story was built.</em>','The portfolio side of the project matters too.',"This part of the archive shows how the final pitch evolved: what evidence you wanted, what styles inspired you, and how the presentation structure became more refined.")}
-  <section class="section"><div class="container">${sectionTitle('PITCH DNA','The final deck draws from multiple references.','The Canva deck itself is linked, while the site distills the structure and visual intent around it.')}<div class="feature-pair"><article class="feature-box reveal tilt"><span class="badge">Narrative structure</span><h3>Problem → urgency → solution → demo → value</h3><p>The Google Doc and your earlier notes clearly point toward a classic but effective sequence: make the problem visible, prove it matters, then introduce the robot and show why it is plausible.</p>${a(URLS.doc,'Open pitch notes')}</article><article class="feature-box reveal tilt"><span class="badge">Visual inspiration</span><h3>Gecko × NVIDIA × SpaceX</h3><p>The updated site borrows from bold robotics branding, conference-style technical storytelling, and strong slide hierarchy to create a more modern personal portfolio.</p><div class="action-row">${a(URLS.gecko,'Gecko Robotics','btn-ghost')}${a(URLS.nvidia,'NVIDIA GTC','btn-ghost')}${a(URLS.spacex,'SpaceX roadshow','btn-ghost')}</div></article></div></div></section>
+  <section class="section"><div class="container">${sectionTitle('PITCH DNA','The final deck draws from multiple references.','The Canva deck itself is linked, while the site distills the structure and visual intent around it.')}<div class="feature-pair"><article class="feature-box reveal tilt"><span class="badge">Narrative structure</span><h3>Problem → urgency → solution → demo → value</h3><p>The Google Doc and your earlier notes clearly point toward a classic but effective sequence: make the problem visible, prove it matters, then introduce the robot and show why it is plausible.</p><div class="action-row">${a(URLS.canva,'Open Canva deck','btn-ghost')} ${a(URLS.doc,'Open pitch notes')}<a class="inline-link" href="#product/demo">Prototype demo ↓</a></div></article><article class="feature-box reveal tilt"><span class="badge">Visual inspiration</span><h3>Gecko × NVIDIA × SpaceX</h3><p>The updated site borrows from bold robotics branding, conference-style technical storytelling, and strong slide hierarchy to create a more modern personal portfolio.</p><div class="action-row">${a(URLS.gecko,'Gecko Robotics','btn-ghost')}${a(URLS.nvidia,'NVIDIA GTC','btn-ghost')}${a(URLS.spacex,'SpaceX roadshow','btn-ghost')}</div></article></div></div></section>
   <section class="section section-alt"><div class="container">${sectionTitle('DESIGN REFERENCES','Visual references used for the portfolio redesign.')}<div class="resources">${references.filter(r=>r.group==='Presentation').map(resourceCard).join('')}</div></div></section>`;
 }
 
@@ -216,15 +217,26 @@ function journal(){
   <section class="section section-alt"><div class="container">${sectionTitle('FIELD NOTES','Problem → approach → outcome.','Core notes are embedded below. You can keep adding your own entries locally in the browser.')}<div id="journalEntries" class="journal-grid">${notes.length ? notes.map(noteCard).join('') : `<div class="empty-state"><h3>Your journal is ready.</h3><p>Add your first real build note to make the archive even more personal.</p><button class="btn-primary" data-open="editor">+ Add first note ↗</button></div>`}</div><div class="export-menu"><button data-open="editor">+ Add a field note</button><button id="exportJSON">↓ Export your notes + profile</button><button id="importButton">↑ Import archive JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="readonly">Local edits are stored in your browser. If you want them to appear publicly for all visitors, merge them into the source files.</p></div></section>`;
 }
 
+let unmountStudio;
 function route(){
-  const key = location.hash.replace('#','') || 'home';
+  const [key, section, scene] = (location.hash.slice(1) || 'home').split('/');
+  unmountStudio?.();
+  unmountStudio = undefined;
   const html = key==='home' ? home() : key==='product' ? product() : topics[key] ? topicPage(key) : key==='research' ? research() : key==='pitch' ? pitch() : key==='journal' ? journal() : home();
   $('#app').innerHTML = html;
   document.title = `${(key==='home'?'Overview':topics[key]?.label || (key.charAt(0).toUpperCase()+key.slice(1)))} / LitterBase · Hannibal`;
   $$('[data-nav]').forEach(el=>el.setAttribute('aria-current',el.dataset.nav===key?'page':'false'));
   attachPageEvents();
   initMotion();
-  window.scrollTo({top:0,behavior:'instant'});
+  const studio = $('#prototype-demo');
+  if (studio) unmountStudio = mountStudio(studio, studioScenes.findIndex(item => item.id === scene));
+  if (studio && section === 'demo') {
+    const heading = $('#prototype-demo-title');
+    heading.focus({preventScroll:true});
+    studio.scrollIntoView({behavior:'instant'});
+  } else {
+    window.scrollTo({top:0,behavior:'instant'});
+  }
 }
 
 function openProfile(){
@@ -272,8 +284,18 @@ function attachPageEvents(){
 }
 
 function initMotion(){
-  const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); }),{threshold:.14});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('.reveal').forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }),{threshold:.14});
   $$('.reveal').forEach(el=>observer.observe(el));
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   $$('.tilt').forEach(card=>{
     card.onmousemove=e=>{
       const r=card.getBoundingClientRect();

@@ -20,6 +20,12 @@ Then visit `http://localhost:8080`.
 - More cinematic home, product and topic sections
 - Journal remains editable and exportable via browser localStorage
 
+## 3D prototype demo
+
+Open **Explore in 3D** on the overview or Product page. The demo includes the rover, gripper and camera scenes, each with a reference frame and a link to the corresponding moment in the included video. Drag the model or use the arrow keys to orbit. Pause or scrub the animation with the controls below the model.
+
+The scenes are hand-built reconstructions based on the footage.
+
 ## Pages
 - Overview / home
 - Product
@@ -33,7 +39,7 @@ Then visit `http://localhost:8080`.
 
 ## Important disclosures
 - Several visuals are illustrative or documentation-inspired, not literal screenshots from private conversations or tools.
-- The animated robot is an SVG concept illustration, not CAD.
+- The system overview includes an animated SVG illustration. The prototype demo uses interactive 3D geometry.
 - Some photography is loaded from remote image URLs and may require an internet connection.
 - The Canva deck and chat links are linked, but their internal contents are not automatically embedded.
 - The portfolio intentionally avoids inventing exact commands, metrics or hardware details that were not verified in the available project context.
